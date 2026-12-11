@@ -1,0 +1,543 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #fff;
+    color: #171717;
+}
+
+/* MAIN SECTION */
+
+.awards-section {
+    width: 100%;
+    padding: 45px 5% 75px;
+}
+
+/* INTRO */
+
+.awards-intro {
+    max-width: 1250px;
+    margin: auto;
+    text-align: center;
+}
+
+.awards-intro h2 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.heading-line {
+    width: 125px;
+    height: 4px;
+    background: linear-gradient(
+        90deg, #98701c, #f9d976, #98701c
+    );
+    margin: 0 auto 22px;
+}
+
+.awards-intro p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #333;
+}
+
+/* GRID */
+
+.awards-container {
+    max-width: 1250px;
+    margin: 65px auto 0;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    column-gap: 65px;
+    row-gap: 75px;
+}
+
+.award-link {
+    display: flex;
+    justify-content: center;
+    text-decoration: none;
+    color: inherit;
+    padding: 8px;
+}
+
+/* GOLD FRAME */
+
+.award-frame {
+    position: relative;
+
+    width: 100%;
+    max-width: 290px;
+    min-height: 355px;
+
+    padding: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #98620e,
+        #ffdc77,
+        #c18a21,
+        #fff0a9,
+        #b77b13,
+        #ffdf80,
+        #94600d
+    );
+
+    border-radius: 48% 48% 18% 18% / 22% 22% 13% 13%;
+
+    box-shadow: 0 5px 12px rgba(0,0,0,.18);
+
+    transition: .4s ease;
+}
+
+.award-link:hover .award-frame {
+    transform: translateY(-8px);
+
+    box-shadow: 0 15px 28px rgba(0,0,0,.2);
+}
+
+/* BLACK FRAME */
+
+.award-inner {
+    width: 100%;
+    height: 100%;
+    min-height: 335px;
+
+    background: radial-gradient(
+        ellipse at top,
+        #34383e,
+        #14171b 55%,
+        #050608
+    );
+
+    border: 3px solid #e9bd51;
+
+    border-radius: 48% 48% 15% 15% / 22% 22% 12% 12%;
+
+    padding: 38px 13px 18px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* AWARD IMAGE */
+
+.award-image {
+    width: 100%;
+    height: 130px;
+
+    padding: 5px;
+
+    background: linear-gradient(
+        135deg,
+        #f8df8d,
+        #a87317,
+        #fff0ad,
+        #b47b19
+    );
+
+    border: 2px solid #e6bd59;
+
+    border-radius: 48% 48% 5px 5px / 28% 28% 5px 5px;
+
+    overflow: hidden;
+}
+
+.award-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    background: #eee;
+}
+
+/* TEXT */
+
+.award-details {
+    min-height: 65px;
+    margin-top: 12px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    color: white;
+}
+
+.award-details h3 {
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 700;
+}
+
+.award-details p {
+    font-size: 16px;
+    font-weight: 700;
+    color: #f5d36f;
+    margin-top: 3px;
+}
+
+/* LAUREL */
+
+.laurel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+
+    margin-top: 8px;
+    color: #f6d36d;
+}
+
+.laurel span {
+    font-size: 42px;
+    line-height: 1;
+}
+
+.laurel span:first-child {
+    transform: rotate(-55deg);
+}
+
+.laurel span:last-child {
+    transform: scaleX(-1) rotate(-55deg);
+}
+
+.laurel strong {
+    font-size: 16px;
+    color: #f8d46d;
+}
+
+
+/* ================================= */
+/* AWARD POPUP */
+/* ================================= */
+
+.award-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background: rgba(0,0,0,.80);
+}
+
+/* SHOW MODAL WHEN CLICKED */
+
+.award-modal:target {
+    display: flex;
+}
+
+/* POPUP BACKGROUND */
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 1420px;
+    min-height: 520px;
+    max-height: 90vh;
+    padding: 55px;
+    background:#bd8b25;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    overflow-y: auto;
+    animation: popupOpen .35s ease;
+}
+
+/* POPUP ANIMATION */
+
+@keyframes popupOpen {
+    from {
+        opacity: 0;
+        transform: scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* CLOSE BUTTON */
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    text-decoration: none;
+    color: black;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1;
+    transition: .3s;
+}
+
+.modal-close:hover {
+    color: #fff;
+    transform: rotate(90deg);
+}
+
+/* DARK OVERLAY CLOSE */
+
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+/* LARGE AWARD FRAME */
+
+.modal-award-frame {
+    flex: 0 0 420px;
+
+    width: 420px;
+    min-height: 510px;
+
+    padding: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #98620e,
+        #ffdc77,
+        #c18a21,
+        #fff0a9,
+        #b77b13,
+        #ffdf80,
+        #94600d
+    );
+
+    border-radius: 48% 48% 18% 18% / 22% 22% 13% 13%;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,.18);
+}
+
+.modal-award-frame .award-inner {
+    min-height: 486px;
+
+    padding: 65px 22px 25px;
+}
+
+.modal-award-frame .award-image {
+    height: 190px;
+}
+
+.modal-award-frame .award-details {
+    min-height: 100px;
+    margin-top: 18px;
+}
+
+.modal-award-frame .award-details h3 {
+    font-size: 20px;
+}
+
+.modal-award-frame .award-details p {
+    font-size: 19px;
+}
+
+.modal-award-frame .laurel {
+    margin-top: 15px;
+}
+
+.modal-award-frame .laurel span {
+    font-size: 58px;
+}
+
+.modal-award-frame .laurel strong {
+    font-size: 22px;
+}
+
+/* POPUP DESCRIPTION */
+
+.modal-description {
+    flex: 1;
+    max-width: 850px;
+    color: #111;
+}
+
+.modal-description h2 {
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 5px;
+}
+
+.modal-description h3 {
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.modal-description p {
+    font-size: 19px;
+    line-height: 1.8;
+    color: #333;
+}
+
+
+/* ================================= */
+/* TABLET */
+/* ================================= */
+
+@media (max-width: 992px) {
+
+    .awards-container {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 35px;
+        row-gap: 55px;
+    }
+
+    .modal-content {
+        padding: 45px 25px;
+        gap: 25px;
+    }
+
+    .modal-award-frame {
+        flex-basis: 320px;
+        width: 320px;
+        min-height: 410px;
+    }
+
+    .modal-award-frame .award-inner {
+        min-height: 386px;
+        padding-top: 48px;
+    }
+
+    .modal-award-frame .award-image {
+        height: 150px;
+    }
+
+    .modal-description h2 {
+        font-size: 21px;
+    }
+
+    .modal-description p {
+        font-size: 13px;
+    }
+}
+
+
+/* ================================= */
+/* MOBILE */
+/* ================================= */
+
+@media (max-width: 600px) {
+
+    .awards-section {
+        padding: 35px 18px 50px;
+    }
+
+    .awards-intro h2 {
+        font-size: 25px;
+    }
+
+    .awards-intro p {
+        font-size: 13px;
+    }
+
+    .awards-container {
+        grid-template-columns: 1fr;
+        row-gap: 40px;
+        margin-top: 45px;
+    }
+
+    .award-frame {
+        max-width: 290px;
+    }
+
+    /* MOBILE POPUP */
+
+    .award-modal {
+        padding: 12px;
+        align-items: center;
+    }
+
+    .modal-content {
+        max-height: 94vh;
+        min-height: auto;
+
+        padding: 45px 18px 25px;
+
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 25px;
+    }
+
+    .modal-award-frame {
+        flex: none;
+
+        width: 250px;
+        min-height: 310px;
+
+        max-width: 100%;
+    }
+
+    .modal-award-frame .award-inner {
+        min-height: 286px;
+        padding: 36px 12px 15px;
+    }
+
+    .modal-award-frame .award-image {
+        height: 105px;
+    }
+
+    .modal-award-frame .award-details {
+        min-height: 65px;
+        margin-top: 10px;
+    }
+
+    .modal-award-frame .award-details h3 {
+        font-size: 13px;
+    }
+
+    .modal-award-frame .award-details p {
+        font-size: 14px;
+    }
+
+    .modal-award-frame .laurel span {
+        font-size: 35px;
+    }
+
+    .modal-award-frame .laurel strong {
+        font-size: 15px;
+    }
+
+    .modal-description {
+        text-align: center;
+    }
+
+    .modal-description h2 {
+        font-size: 19px;
+    }
+
+    .modal-description h3 {
+        font-size: 14px;
+    }
+
+    .modal-description p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .modal-close {
+        top: 10px;
+        right: 14px;
+        font-size: 28px;
+    }
+}
